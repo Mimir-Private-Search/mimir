@@ -1,0 +1,60 @@
+communication_cost.py
+
+Minimum per_query_total is 169979072, achieved at num_clusters = 393
+Tiptoe's communication cost (My Szenario 2)
+
+══════════════════════════════════════════════════════════════════════════════
+  Tiptoe communication cost — Scenario 2
+══════════════════════════════════════════════════════════════════════════════
+
+Parameters
+┌────────────────┬────────────────────────────────┬────────────────┐
+│ Scheme         │ Parameter                      │ Value          │
+├────────────────┼────────────────────────────────┼────────────────┤
+│ Application    │ embedding dimension  d         │            192 │
+│ Application    │ clusters  C                    │            393 │
+│ Application    │ documents  N                   │        3214080 │
+│ Application    │ cluster size  = rows of D, H   │           8179 │
+├────────────────┼────────────────────────────────┼────────────────┤
+│ Inner (LWE)    │ secret dimension  n            │           2048 │
+│ Inner (LWE)    │ ciphertext modulus  q          │           2^64 │
+│ Inner (LWE)    │ plaintext modulus  p           │           2^17 │
+├────────────────┼────────────────────────────────┼────────────────┤
+│ Outer (RLWE)   │ ring degree  N'                │           2048 │
+│ Outer (RLWE)   │ ciphertext modulus  q'         │           2^38 │
+│ Outer (RLWE)   │ plaintext modulus  p'          │          65537 │
+├────────────────┼────────────────────────────────┼────────────────┤
+│ Hint limbs     │ bits per limb                  │              4 │
+│ Hint limbs     │ limbs kept / total             │       8 / 16.0 │
+└────────────────┴────────────────────────────────┴────────────────┘
+
+Derived quantities
+┌────────────────────────────────────────────────┬────────────────────┐
+│ Quantity                                       │ Value              │
+├────────────────────────────────────────────────┼────────────────────┤
+├────────────────────────────────────────────────┼────────────────────┤
+│ Squished ciphertext                            │           9.52 KiB │
+│ Evaluated ciphertext                           │          19.00 KiB │
+└────────────────────────────────────────────────┴────────────────────┘
+
+Communication
+┌────────────┬───────┬────────────────────────────────┬────────────────┬──────────────┐
+│ Phase      │ Dir   │ Component                      │ Bits           │ Size         │
+├────────────┼───────┼────────────────────────────────┼────────────────┼──────────────┤
+│ One-time   │ up    │ Seed for A                     │            128 │         16 B │
+├────────────┼───────┼────────────────────────────────┼────────────────┼──────────────┤
+│ Offline    │ up    │ Enc_outer(s) — one ct per s_i  │    159,645,696 │    19.03 MiB │
+│ Offline    │ down  │ Token — limb cts of H·s        │      4,980,736 │   608.00 KiB │
+│ Offline    │       │ subtotal                       │    164,626,432 │    19.62 MiB │
+├────────────┼───────┼────────────────────────────────┼────────────────┼──────────────┤
+│ Online     │ up    │ SimplePIR query (len d·C)      │      4,829,184 │   589.50 KiB │
+│ Online     │ down  │ SimplePIR answer (len rows)    │        523,456 │    63.90 KiB │
+│ Online     │       │ subtotal                       │      5,352,640 │   653.40 KiB │
+├────────────┼───────┼────────────────────────────────┼────────────────┼──────────────┤
+│ Per query  │ up    │                                │    164,474,880 │    19.61 MiB │
+│ Per query  │ down  │                                │      5,504,192 │   671.90 KiB │
+│ Per query  │       │ TOTAL                          │    169,979,072 │    20.26 MiB │
+└────────────┴───────┴────────────────────────────────┴────────────────┴──────────────┘
+
+  Offline share of per-query traffic : 96.9 %
+  Upload share of per-query traffic  : 96.8 %

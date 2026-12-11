@@ -1,0 +1,27 @@
+# This is the output of PACMANNS latency tests (https://github.com/wuwuz/Private-Search) run on our hardware.
+
+-------------------------
+Private ANN Benchmarking w/ Go Frontend
+Settings:
+** Vector Num: 3213835
+** DB Size (MB): 2746.196899
+** Top K: 100
+** Rounds: 20
+** Parallel Exploration: 3
+** RTT (ms): 50
+** Window Size: 45
+
+Preprocessing Cost:
+** Storage (MB): 585.296875
+** Preparation Time (s): 4.751591
+** Offline Communication Cost Per Q (KB, amt.): 61668.925781
+** Amortized Maintainence Time Per Q (s): 0.104202
+
+Online Cost:
+** Average Computation Time Per Query (s): 0.062439
+** Average Total Time Per Q (s): 1.062439
+** Online Communication Per Q (KB): 3180.000000
+
+Quality:
+** Recall: -1.000000
+-----------------------

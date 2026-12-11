@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+.idea/
+*.pyc
+documents_dataset/
+wikiQA/search_quality_results/
+*.json
+!chosen_parameters/*.json
+*.xlsx
+*.csv
+*.png
+*.zip
+.venv/
+search_quality_results/*
